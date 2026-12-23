@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dress Colour Draw</title>
+  <style>
+    :root {
+      --bg: #F6F2FA;
+      --card: #FFFFFF;
+      --soft: #FAF8FD;
+      --violet-950: #20123B;
+      --violet-700: #5B21B6;
+      --violet-600: #6D28D9;
+      --lavender: #EDE9FE;
+      --border: rgba(76, 29, 149, 0.14);
+      --ink: #1F1633;
+      --muted: #695E80;
+      --green: #047857;
+      --green-bg: #ECFDF5;
+      --danger: #9F1239;
+      --danger-bg: #FFF1F2;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #FBF9F6 0%, #F2ECFA 100%);
+      min-height: 100vh;
+      padding: 2rem 1rem 3rem;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 0.5rem 0 0.25rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      background: var(--lavender);
+      color: var(--violet-700);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 2.35rem);
+      color: var(--violet-950);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 12px 32px rgba(45, 22, 92, 0.06);
+    }
+
+    .card h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.08rem;
+      color: var(--violet-950);
+    }
+
+    .hint {
+      margin: 0 0 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .colour-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .colour-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+
+    .colour-top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .colour-box input {
+      width: 100%;
+      padding: 0.42rem 0.6rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--violet-950);
+      background: #FFF;
+    }
+
+    .total-line {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .count-badge {
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--lavender);
+      color: var(--violet-700);
+    }
+
+    .count-badge.ready {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input:focus,
+    .link-input:focus {
+      outline: none;
+      border-color: var(--violet-600);
+      background: #FFF;
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
+    }
+
+    .link-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .link-input {
+      flex: 1 1 260px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--violet-950);
+    }
+
+    .error {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.72rem 1.35rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%);
+      color: #FFF;
+      box-shadow: 0 8px 20px rgba(91, 33, 182, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--lavender);
+      color: var(--violet-700);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--soft);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.28rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .status-note {
+      margin-left: auto;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    @media (max-width: 640px) {
+      .colour-pills { grid-template-columns: repeat(2, 1fr); }
+      .actions button { flex: 1; }
+    }
+
+    select {
+      width: 100%; padding: 0.75rem 1rem; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--soft);
+      font-family: inherit; font-size: 1rem; color: var(--ink);
+    }
+    select:focus { outline: none; border-color: var(--violet-600); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14); }
+    .draw-btn { width: 100%; margin-top: 0.8rem; font-size: 1.05rem; padding: 0.9rem; }
+    .reveal { margin-top: 1rem; padding: 1.4rem 1rem; border-radius: 16px; color: #FFF; text-align: center; overflow-wrap: anywhere; }
+    .reveal strong { display: block; font-size: 2.2rem; font-family: Georgia, serif; }
+    .done { margin-top: 1rem; text-align: center; font-weight: 700; color: var(--green); }
+    .done button { display: block; margin: 0.6rem auto 0; }
+    td { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="tag">Fair &bull; Random &bull; One Draw Each</span>
+      <h1>Dress Colour Draw</h1>
+      <p id="subtitle">Admin adds the names. Each participant then draws their own colour, once.</p>
+    </header>
+
+    <div id="setupView" class="wrap">
+      <section class="card">
+        <h2>1. Dress Colour Quantities</h2>
+        <p class="hint">The total must match the number of participants.</p>
+        <div class="colour-pills" id="colourInputs"></div>
+        <div class="total-line">Total dresses: <strong id="totalDresses">20</strong></div>
+      </section>
+      <section class="card">
+        <div class="label-row">
+          <h2>2. Admin: Add Participants</h2>
+          <span class="count-badge" id="nameCount">0 / 20</span>
+        </div>
+        <p class="hint">One name per line, or separated by commas.</p>
+        <textarea id="namesInput" aria-label="Participant names" placeholder="Ananya&#10;Priya&#10;Kavya&#10;..."></textarea>
+        <div class="error" id="errorBox" hidden></div>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="startBtn">Start Draw &amp; Create Link</button>
+          <button type="button" class="btn-ghost" id="clearBtn">Clear</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="drawView" class="wrap" hidden>
+      <section class="card" id="shareCard">
+        <div class="label-row">
+          <h2>Participant Link</h2>
+          <span class="status-note" id="linkStatus"></span>
+        </div>
+        <p class="hint">Send this link to participants so they can open the draw and pick their colour.</p>
+        <div class="link-row">
+          <input type="text" class="link-input" id="shareLinkInput" readonly aria-label="Participant link">
+          <button type="button" class="btn-secondary" id="copyLinkBtn">Copy Link</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="label-row">
+          <h2>Draw Your Colour</h2>
+          <span class="count-badge" id="progress"></span>
+        </div>
+        <div id="deviceLockNotice" class="hint" hidden></div>
+        <div id="drawControls">
+          <p class="hint">Select your name, then press the button.</p>
+          <select id="who" aria-label="Your name"></select>
+          <button type="button" class="btn-primary draw-btn" id="drawBtn" disabled>Draw a colour for me</button>
+        </div>
+        <div class="reveal" id="reveal" role="status" hidden></div>
+        <div class="done" id="done" hidden>
+          All colours have been allocated.
+          <button type="button" class="btn-primary" id="resetDoneBtn" data-admin-only>Reset and Draw Again</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="label-row">
+          <h2>Allocations</h2>
+          <span class="status-note" id="copyStatus"></span>
+        </div>
+        <div class="summary-strip" id="summaryStrip"></div>
+        <table>
+          <thead><tr><th style="width: 52px">#</th><th>Name</th><th>Dress Colour</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+        <div class="actions">
+          <button type="button" class="btn-secondary" id="copyBtn">Copy Results</button>
+          <button type="button" class="btn-secondary" id="downloadBtn">Download CSV</button>
+        </div>
+      </section>
+
+      <section class="card" id="adminCard" data-admin-only>
+        <h2>Admin</h2>
+        <p class="hint">Reset keeps the names and clears all colours. New List goes back to adding participants.</p>
+        <div class="actions">
+          <button type="button" class="btn-ghost" id="resetBtn">Reset Draw</button>
+          <button type="button" class="btn-ghost" id="newBtn">New List</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const KEY_PREFIX = "dressColourDraw.v2.";
+      const colours = [
+        { name: "Violet", qty: 3, hex: "#6D28D9" },
+        { name: "Black", qty: 3, hex: "#1F1D2B" },
+        { name: "Maroon", qty: 7, hex: "#7B1F3A" },
+        { name: "Blue", qty: 7, hex: "#2455A4" }
+      ];
+      const $ = (id) => document.getElementById(id);
+      const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+
+      let sessionId = "default";
+      let names = [];      // locked participant list
+      let results = [];    // { person, colour } in draw order
+      let started = false;
+      let lockedDraw = null; // { person, colour } for this browser/session
+
+      const qtyInputs = colours.map((c) => {
+        const box = document.createElement("label");
+        box.className = "colour-box";
+        const top = document.createElement("span");
+        top.className = "colour-top";
+        top.append(makeDot(c), c.name);
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "0";
+        input.value = c.qty;
+        input.addEventListener("input", () => {
+          const v = Number.parseInt(input.value, 10);
+          c.qty = v >= 0 ? v : 0;
+          showError("");
+          updateCount();
+        });
+        box.append(top, input);
+        $("colourInputs").appendChild(box);
+        return input;
+      });
+
+      function makeDot(c) {
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.style.backgroundColor = c.hex;
+        return dot;
+      }
+      const total = () => colours.reduce((s, c) => s + c.qty, 0);
+      const used = (name) => results.filter((r) => r.colour === name).length;
+      const colourOf = (name) => colours.find((c) => c.name === name);
+      const parseNames = () => $("namesInput").value
+        .split(/[\n,]+/).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+
+      function storageKey() {
+        return KEY_PREFIX + sessionId;
+      }
+
+      function encodePayload(id, list, qty) {
+        const bytes = new TextEncoder().encode(JSON.stringify({ id, names: list, qty }));
+        let bin = "";
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeHashPayload() {
+        const hash = window.location.hash || "";
+        const match = hash.match(/^#draw=([A-Za-z0-9\-_]+)$/);
+        if (!match) return null;
+        try {
+          const b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+          const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+          const bin = atob(padded);
+          const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+          const parsed = JSON.parse(new TextDecoder().decode(bytes));
+          if (
+            typeof parsed.id === "string" &&
+            Array.isArray(parsed.names) &&
+            Array.isArray(parsed.qty) &&
+            parsed.qty.length === colours.length
+          ) {
+            return parsed;
+          }
+        } catch {}
+        return null;
+      }
+
+      function buildShareLink() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("admin");
+        url.hash = "draw=" + encodePayload(sessionId, names, colours.map((c) => c.qty));
+        return url.toString();
+      }
+
+      function showError(msg) {
+        $("errorBox").textContent = msg;
+        $("errorBox").hidden = !msg;
+      }
+
+      function updateCount() {
+        const n = parseNames().length;
+        $("totalDresses").textContent = total();
+        $("nameCount").textContent = `${n} / ${total()}`;
+        $("nameCount").classList.toggle("ready", n > 0 && n === total());
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(storageKey(), JSON.stringify({
+            sessionId,
+            qty: colours.map((c) => c.qty),
+            names,
+            results,
+            started,
+            lockedDraw,
+            text: $("namesInput").value
+          }));
+        } catch {}
+      }
+
+      function load() {
+        const payload = decodeHashPayload();
+        if (payload) {
+          sessionId = payload.id;
+          names = payload.names.map((n) => String(n).trim()).filter(Boolean);
+          payload.qty.forEach((q, i) => {
+            const v = Number.parseInt(q, 10);
+            colours[i].qty = v >= 0 ? v : 0;
+            qtyInputs[i].value = colours[i].qty;
+          });
+          $("namesInput").value = names.join("\n");
+          started = names.length > 0;
+
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey()));
+            if (saved && Array.isArray(saved.results)) {
+              results = saved.results;
+              lockedDraw = saved.lockedDraw || null;
+            }
+          } catch {}
+          return;
+        }
+
+        try {
+          const fallback = JSON.parse(localStorage.getItem(KEY_PREFIX + "default"));
+          if (!fallback) return;
+          sessionId = fallback.sessionId || "default";
+          colours.forEach((c, i) => {
+            c.qty = fallback.qty?.[i] ?? c.qty;
+            qtyInputs[i].value = c.qty;
+          });
+          $("namesInput").value = fallback.text || "";
+          names = fallback.names || [];
+          results = fallback.results || [];
+          started = Boolean(fallback.started);
+          lockedDraw = fallback.lockedDraw || null;
+        } catch {}
+      }
+
+      function randomInt(max) {
+        const a = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / max) * max;
+        do { crypto.getRandomValues(a); } while (a[0] >= limit);
+        return a[0] % max;
+      }
+
+      function applyRoleVisibility() {
+        const fromSharedLink = Boolean(decodeHashPayload());
+        const showAdminControls = isAdminMode || !fromSharedLink;
+        document.querySelectorAll("[data-admin-only]").forEach((el) => {
+          el.hidden = !showAdminControls;
+        });
+        $("subtitle").textContent = fromSharedLink && !isAdminMode
+          ? "Select your name below to draw your dress colour once."
+          : "Admin adds the names. Share the link so each participant can draw once.";
+      }
+
+      function render() {
+        $("setupView").hidden = started;
+        $("drawView").hidden = !started;
+        applyRoleVisibility();
+        updateCount();
+        if (!started) return;
+
+        const shareUrl = buildShareLink();
+        $("shareLinkInput").value = shareUrl;
+        if (window.location.hash !== new URL(shareUrl).hash) {
+          history.replaceState(null, "", shareUrl);
+        }
+
+        const waiting = names.filter((n) => !results.some((r) => r.person === n));
+        $("who").replaceChildren(new Option("Select your name…", ""), ...waiting.map((n) => new Option(n, n)));
+        $("drawBtn").disabled = true;
+        $("progress").textContent = `${results.length} / ${names.length} drawn`;
+
+        const hasDeviceLock = Boolean(lockedDraw && !isAdminMode);
+        $("deviceLockNotice").hidden = !hasDeviceLock;
+        if (hasDeviceLock) {
+          $("deviceLockNotice").textContent = `This device already drew for ${lockedDraw.person}.`;
+        }
+
+        $("drawControls").hidden = waiting.length === 0 || hasDeviceLock;
+        $("done").hidden = waiting.length > 0;
+
+        if (hasDeviceLock) {
+          const c = colourOf(lockedDraw.colour) || { hex: "#5B21B6" };
+          const big = document.createElement("strong");
+          big.textContent = lockedDraw.colour;
+          $("reveal").replaceChildren(`${lockedDraw.person}, your colour is`, big);
+          $("reveal").style.backgroundColor = c.hex;
+          $("reveal").hidden = false;
+        }
+
+        $("summaryStrip").replaceChildren(...colours.map((c) => {
+          const chip = document.createElement("span");
+          chip.className = "summary-chip";
+          chip.append(makeDot(c), `${c.name}: ${c.qty - used(c.name)} left`);
+          return chip;
+        }));
+
+        $("resultsBody").replaceChildren(...results.map((r, i) => {
+          const tr = document.createElement("tr");
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.style.backgroundColor = (colourOf(r.colour) || { hex: "#5B21B6" }).hex;
+          badge.textContent = r.colour;
+          [String(i + 1), r.person, badge].forEach((v) => {
+            const td = document.createElement("td");
+            td.append(v);
+            tr.appendChild(td);
+          });
+          return tr;
+        }));
+      }
+
+      $("startBtn").addEventListener("click", () => {
+        const list = parseNames();
+        const lower = list.map((n) => n.toLowerCase());
+        const dupe = list.find((n, i) => lower.indexOf(n.toLowerCase()) !== i);
+        if (!list.length) return showError("Please add the participant names.");
+        if (dupe) return showError(`Duplicate name: "${dupe}". Every name must be unique.`);
+        if (list.length !== total()) {
+          return showError(`You have ${list.length} names for ${total()} dresses. These must match.`);
+        }
+        showError("");
+        sessionId = (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : String(Date.now()));
+        names = list;
+        results = [];
+        lockedDraw = null;
+        started = true;
+        $("reveal").hidden = true;
+        save();
+        render();
+      });
+
+      $("who").addEventListener("change", () => {
+        $("drawBtn").disabled = !$("who").value;
+        if (!lockedDraw || isAdminMode) $("reveal").hidden = true;
+      });
+
+      $("drawBtn").addEventListener("click", () => {
+        if (lockedDraw && !isAdminMode) return;
+        const person = $("who").value;
+        if (!person || results.some((r) => r.person === person)) return;
+        const pool = colours.flatMap((c) => Array(c.qty - used(c.name)).fill(c));
+        if (!pool.length) return;
+        const c = pool[randomInt(pool.length)];
+        const entry = { person, colour: c.name };
+        results.push(entry);
+        lockedDraw = entry;
+        save();
+        render();
+        const big = document.createElement("strong");
+        big.textContent = c.name;
+        $("reveal").replaceChildren(`${person}, your colour is`, big);
+        $("reveal").style.backgroundColor = c.hex;
+        $("reveal").hidden = false;
+      });
+
+      async function copyText(text, statusId) {
+        try {
+          await navigator.clipboard.writeText(text);
+          $(statusId).textContent = "Copied!";
+        } catch {
+          $(statusId).textContent = "Copy failed — select manually.";
+        }
+        setTimeout(() => { $(statusId).textContent = ""; }, 2500);
+      }
+
+      $("copyLinkBtn").addEventListener("click", () => {
+        $("shareLinkInput").select();
+        copyText($("shareLinkInput").value, "linkStatus");
+      });
+
+      function confirmTap(id, action) {
+        const btn = $(id);
+        const label = btn.textContent;
+        let timer;
+        btn.addEventListener("click", () => {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+            btn.textContent = label;
+            action();
+            return;
+          }
+          btn.textContent = "Tap again to confirm";
+          timer = setTimeout(() => { timer = null; btn.textContent = label; }, 4000);
+        });
+      }
+
+      function reset() {
+        results = [];
+        lockedDraw = null;
+        $("reveal").hidden = true;
+        save();
+        render();
+      }
+      confirmTap("resetBtn", reset);
+      confirmTap("resetDoneBtn", reset);
+
+      confirmTap("newBtn", () => {
+        names = [];
+        results = [];
+        lockedDraw = null;
+        started = false;
+        $("namesInput").value = "";
+        $("reveal").hidden = true;
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        save();
+        render();
+      });
+
+      $("clearBtn").addEventListener("click", () => {
+        $("namesInput").value = "";
+        showError("");
+        save();
+        updateCount();
+      });
+      $("namesInput").addEventListener("input", () => { showError(""); updateCount(); save(); });
+
+      $("copyBtn").addEventListener("click", async () => {
+        if (!results.length) return;
+        const text = results.map((r, i) => `${i + 1}. ${r.person} — ${r.colour}`).join("\n");
+        await copyText(text, "copyStatus");
+      });
+
+      $("downloadBtn").addEventListener("click", () => {
+        if (!results.length) return;
+        const esc = (v) => `"${(/^[=+\-@\t\r]/.test(v) ? "'" + v : v).replace(/"/g, '""')}"`;
+        const csv = ["No.,Name,Dress Colour",
+          ...results.map((r, i) => `${i + 1},${esc(r.person)},${esc(r.colour)}`)].join("\n");
+        const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "dress-colour-allocation.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      load();
+      render();
+    })();
+  </script>
+</body>
+</html>
